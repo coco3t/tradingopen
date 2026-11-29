@@ -4,6 +4,10 @@
 
 A self-hosted trading chart workbench and Pine Script® v5/v6 development environment powered by a **pure-Rust WebGPU/WebGL2 chart engine (`rust-charts`)**, PineTS, Fastify, and React.
 
+> **Note**: Pine Script® support is currently partial/incomplete and will be gradually improved based on feedback.
+
+![TradingOpen English UI](./doc/assets/preview-en.jpg)
+
 ## Features
 
 - **Rust WebGPU/WebGL2 Chart Engine (`rust-charts`)**: High-FPS candlestick, Heikin Ashi, Renko, Kagi, Point & Figure, Line Break, and baseline rendering compiled to WebAssembly (`apps/web/src/wasm/rust_charts`).

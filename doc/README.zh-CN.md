@@ -4,6 +4,10 @@ TradingOpen 是一个可自托管的量化看盘图表工作台与 Pine Script®
 
 > 返回 [English README](../README.md)
 
+> **说明**：当前对 Pine Script® 语法与内置函数的支持尚不完全，后续将根据使用反馈逐步完善与优化。
+
+![TradingOpen 中文界面预览](./assets/preview-zh.jpg)
+
 ---
 
 ## 核心特性
