@@ -1,0 +1,42 @@
+[package]
+name = "rust_charts"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "rust-charts-desktop"
+path = "src/main.rs"
+
+[dependencies]
+bytemuck = { version = "1.21", features = ["derive"] }
+wgpu = "25"
+glyphon = "0.9"
+log = "0.4"
+chrono = { version = "0.4", default-features = false, features = ["std"] }
+chrono-tz = "0.10"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+winit = "0.30"
+pollster = "0.4"
+env_logger = "0.11"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wgpu = { version = "25", features = ["webgpu", "webgl"] }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+console_error_panic_hook = "0.1"
+web-sys = { version = "0.3", features = ["Window", "Document", "HtmlCanvasElement", "console"] }
+
+[dev-dependencies]
+naga = { version = "25", features = ["wgsl-in"] }
+
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+strip = "symbols"
+panic = "abort"

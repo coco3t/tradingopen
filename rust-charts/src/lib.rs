@@ -1,0 +1,11 @@
+#[cfg(not(target_arch = "wasm32"))]
+pub mod app;
+pub mod core;
+pub mod data;
+pub mod drawing;
+pub mod indicators;
+pub mod input;
+pub mod overlay;
+pub mod render;
+#[cfg(target_arch = "wasm32")]
+pub mod wasm;

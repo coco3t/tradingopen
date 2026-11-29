@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck core packages and server
+        run: >
+          pnpm
+          --filter @tradingopen/shared
+          --filter pinets
+          --filter @tradingopen/pine-engine
+          --filter @tradingopen/server
+          typecheck
+
+      - name: Build core packages and server
+        run: >
+          pnpm
+          --filter @tradingopen/shared
+          --filter pinets
+          --filter @tradingopen/pine-engine
+          --filter @tradingopen/server
+          build
+
+      - name: Run unit tests
+        run: >
+          pnpm
+          --filter @tradingopen/pine-engine
+          --filter @tradingopen/server
+          --filter @tradingopen/web
+          test

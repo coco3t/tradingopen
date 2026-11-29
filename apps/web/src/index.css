@@ -1,0 +1,223 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --trading-bg: #ffffff;
+  --trading-surface: #ffffff;
+  --trading-surface-hover: #f0f3fa;
+  --trading-border: #e0e3eb;
+  --trading-border-light: #d1d4dc;
+  --trading-text: #131722;
+  --trading-text-muted: #6a6d78;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --trading-bg: #131722;
+  --trading-surface: #131722;
+  --trading-surface-hover: #2a2e39;
+  --trading-border: #2a2e39;
+  --trading-border-light: #363a45;
+  --trading-text: #d1d4dc;
+  --trading-text-muted: #787b86;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--trading-bg);
+  color: var(--trading-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Trebuchet MS', Roboto, Ubuntu, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Ensure trading surface/background/text classes adapt cleanly in light mode */
+html:not(.dark) .bg-trading-bg {
+  background-color: var(--trading-bg);
+}
+html:not(.dark) .bg-trading-bg\/80 {
+  background-color: #f0f3fa;
+}
+html:not(.dark) .bg-trading-surface {
+  background-color: var(--trading-surface);
+}
+html:not(.dark) .bg-trading-surfaceHover\/60 {
+  background-color: #f0f3fa;
+}
+html:not(.dark) .hover\:bg-trading-surfaceHover:hover {
+  background-color: var(--trading-surface-hover);
+}
+html:not(.dark) .border-trading-border {
+  border-color: var(--trading-border);
+}
+html:not(.dark) .text-trading-text {
+  color: var(--trading-text);
+}
+html:not(.dark) .text-trading-textMuted {
+  color: var(--trading-text-muted);
+}
+html:not(.dark) .text-white {
+  color: #131722;
+}
+html:not(.dark) .bg-trading-blue .text-white,
+html:not(.dark) .bg-trading-blue.text-white,
+html:not(.dark) .bg-trading-green .text-white,
+html:not(.dark) .bg-trading-green.text-white,
+html:not(.dark) .bg-trading-red .text-white,
+html:not(.dark) .bg-trading-red.text-white,
+html:not(.dark) .bg-gradient-to-tr.text-white,
+html:not(.dark) [data-keep-white="true"] {
+  color: #ffffff;
+}
+
+/* Custom Slim Desktop Scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d1d4dc;
+  border-radius: 3px;
+}
+
+:root.dark ::-webkit-scrollbar-thumb {
+  background: #2a2e39;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b2b5be;
+}
+
+:root.dark ::-webkit-scrollbar-thumb:hover {
+  background: #363a45;
+}
+
+/* Monaco Editor Overrides */
+.monaco-editor {
+  font-family: 'JetBrains Mono', Consolas, 'Courier New', monospace !important;
+}
+
+/* TradingView Chart Container */
+.tv-chart-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Non-blocking 9-point grid overlay for Pine tables */
+.pine-table-overlay-grid {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr;
+  z-index: 10;
+}
+
+.pine-table-cell {
+  pointer-events: auto;
+}
+
+/* On compact workspaces the sidebar floats over the chart instead of taking
+   away its width. The desktop dock remains in the normal flex layout. */
+.workbench-main,
+.workbench-chart-grid {
+  min-width: 0;
+  min-height: 0;
+}
+
+.workbench-mobile-backdrop,
+.workbench-mobile-trigger {
+  display: none;
+}
+
+@media (max-width: 959px) {
+  .workbench-sidebar-shell {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 40;
+  }
+
+  .workbench-sidebar-content {
+    width: min(360px, 100%);
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .workbench-mobile-backdrop {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: rgb(0 0 0 / 38%);
+    pointer-events: auto;
+  }
+
+  .workbench-mobile-drawer {
+    position: absolute;
+    inset: 0 0 0 auto;
+    z-index: 40;
+    width: min(360px, 100%);
+    max-width: 100%;
+    padding-right: 44px;
+    box-shadow: -12px 0 28px rgb(0 0 0 / 20%);
+    pointer-events: auto;
+  }
+
+  .workbench-mobile-rail {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    flex: 0 0 44px;
+    border-left: 1px solid var(--trading-border);
+    pointer-events: auto;
+  }
+
+  .workbench-sidebar-rail button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    min-height: 44px;
+    flex: 0 0 44px;
+  }
+
+  .workbench-mobile-trigger {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 30;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--trading-border);
+    border-radius: 5px;
+    color: var(--trading-text-muted);
+    background: var(--trading-surface);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 14%);
+    pointer-events: auto;
+  }
+
+  .workbench-mobile-trigger:active {
+    background: var(--trading-surface-hover);
+  }
+}

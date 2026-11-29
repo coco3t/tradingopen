@@ -1,0 +1,23 @@
+{
+  "name": "@tradingopen/pine-engine",
+  "version": "1.0.0",
+  "description": "TradingOpen Pine Script v5/v6 Engine, Compiler, Runtime, and Backtester",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@tradingopen/shared": "workspace:*",
+    "pinets": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.4"
+  }
+}

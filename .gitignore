@@ -1,0 +1,51 @@
+# Dependencies and build output
+node_modules/
+dist/
+build/
+.turbo/
+.next/
+.vite/
+coverage/
+*.tsbuildinfo
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+*.p12
+
+# TradingView Advanced Charts is installed separately.
+/charting_library-master/
+
+# Runtime and profiling data
+/apps/server/data/klines/
+/data/klines/
+*.log
+*.cpuprofile
+*.heapsnapshot
+*.sqlite*
+.ipynb_checkpoints/
+__pycache__/
+/.venv/
+/Untitled0.ipynb
+/colab_usage_log.md
+/check_bottleneck.py
+/check_cpu.py
+
+# Local regression fixtures with complete imported or user-provided scripts
+/packages/pine-engine/test/combined-repro.test.ts
+/packages/pine-engine/test/divergence.test.ts
+/packages/pine-engine/test/srv2-real.test.ts
+
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.eslintcache
+.cache/
+*.tgz
+playwright-report/
+test-results/
