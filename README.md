@@ -4,7 +4,10 @@
 
 A self-hosted trading chart workbench and Pine Script® v5/v6 development environment powered by a **pure-Rust WebGPU/WebGL2 chart engine (`rust-charts`)**, PineTS, Fastify, and React.
 
-> **Note**: Pine Script® support is currently partial/incomplete and will be gradually improved based on feedback.
+> **Note**:
+> - Pine Script® support is currently partial/incomplete and will be gradually improved based on feedback.
+> - This project is built with **Vibe Coding** — some parts of the codebase may be experimental or difficult to follow.
+> - **Collaborator**: Gemini
 
 ![TradingOpen English UI](./doc/assets/preview-en.jpg)
 
