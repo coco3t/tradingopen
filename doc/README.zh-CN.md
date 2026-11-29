@@ -9,7 +9,7 @@ TradingOpen 是一个可自托管的量化看盘图表工作台与 Pine Script®
 > - 本项目采用 **Vibe Coding** 方式开发，代码中可能存在部分难以理解或实验性的实现。
 > - **协作人**：Gemini
 
-![TradingOpen 中文界面预览](./assets/preview-zh.jpg)
+![TradingOpen 中文界面预览](./assets/preview-zh.png)
 
 ---
 

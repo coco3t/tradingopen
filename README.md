@@ -9,7 +9,7 @@ A self-hosted trading chart workbench and Pine Script® v5/v6 development enviro
 > - This project is built with **Vibe Coding** — some parts of the codebase may be experimental or difficult to follow.
 > - **Collaborator**: Gemini
 
-![TradingOpen English UI](./doc/assets/preview-en.jpg)
+![TradingOpen English UI](./doc/assets/preview-en.png)
 
 ## Features
 

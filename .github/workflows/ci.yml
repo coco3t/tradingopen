@@ -25,15 +25,6 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Typecheck core packages and server
-        run: >
-          pnpm
-          --filter @tradingopen/shared
-          --filter pinets
-          --filter @tradingopen/pine-engine
-          --filter @tradingopen/server
-          typecheck
-
       - name: Build core packages and server
         run: >
           pnpm
@@ -42,6 +33,15 @@ jobs:
           --filter @tradingopen/pine-engine
           --filter @tradingopen/server
           build
+
+      - name: Typecheck core packages and server
+        run: >
+          pnpm
+          --filter @tradingopen/shared
+          --filter pinets
+          --filter @tradingopen/pine-engine
+          --filter @tradingopen/server
+          typecheck
 
       - name: Run unit tests
         run: >

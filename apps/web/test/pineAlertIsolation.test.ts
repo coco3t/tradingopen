@@ -127,12 +127,12 @@ it('creates a scoped server rule only for a saved server layout', async () => {
   const chartId = chart.charts[chart.activeChartIndex].id;
   const dto = { name: 'test', symbol: 'BTCUSDT', exchange: 'BINANCE' as const, targetPrice: 0,
     condition: 'pine_alert' as const, scriptId: 'same', resolution: '1' as const };
-  vi.mocked(api.createAlert).mockImplementation(async (input) => ({ ...input, id: 'saved', userId: 'user-1',
+  vi.mocked(api.createAlert).mockImplementation(async (input) => ({ ...input, id: 'saved', userId: 'default_user',
     isActive: true, triggeredCount: 0, createdAt: '', updatedAt: '' }));
   useChartStore.setState({ savedLayoutSource: 'server', savedLayoutId: 'layout-1' });
   await useAlertStore.getState().createAlert(dto);
   expect(api.createAlert).toHaveBeenLastCalledWith(expect.objectContaining({ layoutId: 'layout-1', chartId }));
-  expect(useAlertStore.getState().alerts[0]).toMatchObject({ layoutId: 'layout-1', chartId, userId: 'user-1' });
+  expect(useAlertStore.getState().alerts[0]).toMatchObject({ layoutId: 'layout-1', chartId, userId: 'default_user' });
   useChartStore.setState({ savedLayoutSource: 'local', savedLayoutId: 'local-layout' });
   await useAlertStore.getState().createAlert(dto);
   expect(api.createAlert).toHaveBeenLastCalledWith(expect.not.objectContaining({ layoutId: expect.anything() }));
@@ -147,7 +147,7 @@ it('restores and sends only the matching scoped rule and active-chart legacy rul
   vi.mocked(api.triggerPineAlert).mockClear();
   const chartId = useChartStore.getState().charts[useChartStore.getState().activeChartIndex].id;
   const base = { name: 'test', symbol: 'BTCUSDT', exchange: 'BINANCE' as const, resolution: '1' as const,
-    scriptId: 'same', userId: 'user-1', condition: { conditionType: 'alertcondition' as const,
+    scriptId: 'same', userId: 'default_user', condition: { conditionType: 'alertcondition' as const,
       messageTemplate: '{{message}}', frequency: 'all' as const }, isActive: true, triggeredCount: 0, createdAt: '', updatedAt: '' };
   vi.mocked(api.getAlerts).mockResolvedValue([
     { ...base, id: 'matched', layoutId: 'layout-1', chartId },
@@ -157,7 +157,7 @@ it('restores and sends only the matching scoped rule and active-chart legacy rul
     { ...base, id: 'legacy' },
   ]);
   useChartStore.setState({ savedLayoutSource: 'server', savedLayoutId: 'layout-1' });
-  await useAlertStore.getState().loadPineAlerts('user-1');
+  await useAlertStore.getState().loadPineAlerts('default_user');
   useAlertStore.getState().forgetPineAlertState(chartId, 'same');
   useAlertStore.getState().recordPineAlerts({ ...evaluation(chartId), allowLegacyServerDelivery: true, isCurrent: () => true });
   expect(api.triggerPineAlert).toHaveBeenCalledTimes(2);
